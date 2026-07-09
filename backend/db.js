@@ -2,8 +2,9 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const fs = require('fs');
 
-// Ensure db directory exists
-const dbDir = path.join(__dirname, 'db');
+// Render can mount a persistent disk and expose it through DATA_DIR.
+// Locally, keep using backend/db.
+const dbDir = process.env.DATA_DIR || path.join(__dirname, 'db');
 if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }

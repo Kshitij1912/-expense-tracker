@@ -51,6 +51,25 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
+// @route   DELETE api/budgets/:id
+// @desc    Delete a budget entry
+// @access  Private
+router.delete('/:id', auth, async (req, res) => {
+  const budgetId = req.params.id;
+
+  try {
+    const budget = await db.getAsync('SELECT * FROM budgets WHERE id = ? AND user_id = ?', [budgetId, req.user.id]);
+    if (!budget) {
+      return res.status(404).json({ message: 'Budget not found or unauthorized' });
+    }
+
+    await db.runAsync('DELETE FROM budgets WHERE id = ? AND user_id = ?', [budgetId, req.user.id]);
+    res.json({ message: 'Budget removed successfully', id: parseInt(budgetId, 10) });
+  } catch (err) {
+    console.error('Delete budget error:', err.message);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
 
 // --- SAVINGS GOALS ENDPOINTS ---
 
