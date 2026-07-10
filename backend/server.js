@@ -15,9 +15,12 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
-  'http://localhost:5173',
-  'http://127.0.0.1:5173'
-].filter(Boolean);
+  "https://expense-tracker-9maz.vercel.app",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
+console.log("Allowed Origins:", allowedOrigins);
 
 app.use(cors({
   origin(origin, callback) {
